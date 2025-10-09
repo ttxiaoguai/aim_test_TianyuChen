@@ -57,7 +57,7 @@ class Grid():
         利用好上面的 setter
         以右为X轴正方向，上为Y轴正方向
         '''
-          # TODO: Question 2
+        # TODO: Question 2
         if self.current_direction == Facing.UP:
             self.current_pos = (self.current_pos[0], self.current_pos[1] + 1)
         if self.current_direction == Facing.DOWN:
@@ -84,7 +84,7 @@ class Grid():
         x = (self.current_direction.value - 1) % 4
         self.current_direction = Facing(x)
         return self.current_direction
-    
+
     def find_enemy(self) -> bool:  # type: ignore
         '''
         如果找到敌人（机器人和敌人坐标一致），就返回true
@@ -102,7 +102,6 @@ class Grid():
         # 直接覆盖已有的记录（如果存在），以简单实现为主
         self.position_history[step] = self.current_pos
 
-
     def get_position_at_step(self, step: int) -> tuple:  # type: ignore
         '''
         从 position_history 字典中获取指定步数的坐标
@@ -110,6 +109,7 @@ class Grid():
         '''
         # 返回指定步数的坐标；若不存在返回 None（签名仍为 tuple）
         return self.position_history.get(step)
+
 
 """
 在这里你需要实现 AdvancedGrid 类，继承自 Grid 类，并添加以下功能：
@@ -134,8 +134,11 @@ class Grid():
 
 """
 # TODO: Question 6
+
+
 class AdvancedGrid(Grid):
     """AdvancedGrid 在 Grid 的基础上增加步数跟踪和到敌人的曼哈顿距离计算。"""
+
     def __init__(self, width: int, height: int, enemy_pos: tuple):
         super().__init__(width, height, enemy_pos)
         self.steps: int = 0
