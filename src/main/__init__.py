@@ -57,7 +57,7 @@ class Grid():
         利用好上面的 setter
         以右为X轴正方向，上为Y轴正方向
         '''
-        pass  # TODO: Question 2
+          # TODO: Question 2
         if self.current_direction == Facing.UP:
             self.current_pos = (self.current_pos[0], self.current_pos[1] + 1)
         if self.current_direction == Facing.DOWN:
@@ -73,7 +73,6 @@ class Grid():
         让机器人逆时针转向
         返回一个新方向 (Facing.UP/DOWN/LEFT/RIGHT)
         '''
-        pass  # TODO: Question 3a
         x = (self.current_direction.value + 1) % 4
         self.current_direction = Facing(x)
         return self.current_direction
@@ -82,7 +81,6 @@ class Grid():
         '''
         让机器人顺时针转向
         '''
-        pass  # TODO: Question 3b
         x = (self.current_direction.value - 1) % 4
         self.current_direction = Facing(x)
         return self.current_direction
